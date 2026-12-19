@@ -5,11 +5,13 @@
 | 系统 | 首次使用 | 以后打开 |
 | --- | --- | --- |
 | Linux x86_64 | [安装并编译](#安装并编译) | 在仓库目录运行 `./simulator/run` |
-| Windows 11 x64 | [配置 WSL2](#windows-11) 后在 Debian 中编译 | 双击 `start-windows.cmd`，或把 BIN 拖到它上面 |
+| Windows 11 x64 | [配置 WSL2](#windows-11) 后在 Debian 中编译 | 双击 [AE5i-Rig.exe](https://github.com/wintsa123/ae5-rig/releases/latest/download/AE5i-Rig.exe)，或将 BIN 拖到它上面 |
 
 ## Windows 11
 
-Windows 通过 WSL2 的 Debian 和 WSLg 显示图形窗口，Rust 程序在 Debian 内编译运行。
+[下载 Windows 启动器 AE5i-Rig.exe](https://github.com/wintsa123/ae5-rig/releases/latest/download/AE5i-Rig.exe)
+
+EXE 在 Windows 桌面启动 WSL2 中的 Debian，台架在 Debian 内运行，WSLg 将图形窗口显示在 Windows 桌面。首次使用请完成以下配置。
 
 1. 用管理员权限打开 PowerShell，运行以下命令。按提示重启并创建 Debian 用户。
 
@@ -20,8 +22,16 @@ Windows 通过 WSL2 的 Debian 和 WSLg 显示图形窗口，Rust 程序在 Debi
    ```
 
 2. 确认 Debian 的 VERSION 为 2。若显示 1，在 PowerShell 运行 `wsl --set-version Debian 2`。从开始菜单打开 Debian，按下方「安装并编译」操作。仓库放在 Debian 的 `~/ae5-rig`，这个路径供启动脚本使用。
-3. 在 Debian 里执行 `cp ~/ae5-rig/start-windows.cmd /mnt/c/Users/你的Windows用户名/Desktop/`，也可以在 `~/ae5-rig` 下运行 `explorer.exe .`，把 `start-windows.cmd` 复制到 Windows 桌面。
-4. 双击桌面脚本，或将 Windows 上的 BIN 拖放到脚本上。也可以在 Debian 终端运行 `~/ae5-rig/simulator/run`。文件选择器中 `/mnt/c/Users/` 对应 Windows 的用户目录。
+3. 将上面的 `AE5i-Rig.exe` 保存到 Windows 桌面。以后直接双击，或将本地 BIN 文件拖放到 EXE 上。普通启动会恢复上次使用的虚拟闪存，首次启动可在窗口里点「打开固件 BIN…」。
+4. Windows 的 C 盘在文件选择器中显示为 `/mnt/c/`。如果启动报错，在 Debian 终端运行 `~/ae5-rig/simulator/run` 查看日志。
+
+已有旧版台架的用户，在 Debian 里执行 `cd ~/ae5-rig && git pull --ff-only && ./tools/setup-runtime.sh` 更新。原有的 `start-windows.cmd` 仍可使用。
+
+如需自行编译启动器，在已安装 Rust 的 Windows x64 开发环境中，从源码根目录执行
+
+```powershell
+rustc --edition 2021 -O windows/launcher.rs -o AE5i-Rig.exe
+```
 
 ## 安装并编译
 
