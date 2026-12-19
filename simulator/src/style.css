@@ -1,0 +1,66 @@
+.rig-window { background-color: #0d131b; color: #e8eef6; }
+.rig-header {
+    background-image: none;
+    background-color: #131c27;
+    color: #e8eef6;
+    border-bottom: 1px solid #2a3747;
+    min-height: 44px;
+}
+.rig-header .title { font-weight: 700; }
+.rig-version {
+    color: #91f1db;
+    background-color: #203b3a;
+    border: 1px solid #365451;
+    border-radius: 14px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.rig-card {
+    background-color: #151f2b;
+    border: 1px solid #2a3747;
+    border-radius: 12px;
+    padding: 12px 14px;
+}
+.rig-heading { color: #eef4fa; font-size: 15px; font-weight: 700; }
+.rig-field { color: #cdd8e6; font-size: 13px; }
+.rig-muted { color: #9aaabd; font-size: 12px; }
+.rig-readout { color: #92efd8; font-size: 13px; font-weight: 700; }
+.rig-glass > border { border: 1px solid #344252; border-radius: 5px; }
+.rig-key {
+    background-color: #243243;
+    border: 1px solid #354557;
+    border-radius: 5px;
+    color: #eef4fa;
+    font-size: 12px;
+    padding: 4px 7px;
+}
+.rig-footer {
+    background-color: #131c27;
+    border: 1px solid #2a3747;
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+.rig-card scale { padding: 3px 0; min-height: 17px; }
+.rig-card scale trough { background-color: #344457; border-color: #344457; }
+.rig-card scale highlight { background-color: #60d7bd; border-color: #60d7bd; }
+.rig-card scale slider { background-image: none; background-color: #b8f5e7; border-color: #519e8e; }
+.rig-card button,
+.rig-card .rig-toggle {
+    background-image: none;
+    background-color: #223041;
+    border: 1px solid #354557;
+    border-radius: 7px;
+    box-shadow: none;
+    color: #e3ebf5;
+    text-shadow: none;
+    padding: 4px 9px;
+}
+.rig-card button:hover, .rig-card .rig-toggle:hover { background-color: #2b3d51; }
+.rig-card button:focus, .rig-card .rig-toggle:focus { border-color: #93f0da; }
+.rig-card .rig-primary { background-color: #85ead3; border-color: #85ead3; color: #122921; font-weight: 700; }
+.rig-card .rig-primary:hover { background-color: #adf4e5; }
+.rig-card .rig-toggle:checked { background-color: #254842; border-color: #529e8e; }
+.rig-card button:disabled { background-color: #192431; border-color: #2a3747; color: #8392a5; }
+.rig-card .rig-primary label { color: #122921; }
+.rig-card .rig-primary:disabled label { color: #8392a5; }

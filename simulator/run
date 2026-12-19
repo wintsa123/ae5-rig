@@ -1,0 +1,32 @@
+#!/bin/bash
+set -euo pipefail
+project=$(cd -- "$(dirname -- "$0")/.." && pwd)
+program=$project/.runtime/rust-target/debug/ae5i-firmware-rig
+if [[ ! -x "$program" ]]; then
+  printf '%s\n' '请先运行 tools/setup-runtime.sh 构建 AE5i 固件台架。' >&2
+  exit 1
+fi
+
+# 从应用菜单（.desktop）启动时进程没有 LANG/LC_ALL，glib 会退回 C/POSIX 字符集，
+# 窗口标题工具栏的按钮标签会输出成“(failure in conversion from UTF8_STRING to
+# ANSI_X3.4-1968)”这样的英文错误串；终端里启动则继承 zh_CN.UTF-8 看不出问题。
+# 这里统一补齐 locale，缺字体/缺 locale 时逐级回退，不要覆盖调用方已经设好的值。
+if [[ -z "${LANG:-}" && -z "${LC_ALL:-}" && -z "${LC_CTYPE:-}" ]]; then
+  for candidate in zh_CN.UTF-8 C.UTF-8 en_US.UTF-8; do
+    if command -v locale >/dev/null 2>&1 && locale -a 2>/dev/null | grep -qxF "$candidate"; then
+      export LANG=$candidate
+      break
+    fi
+  done
+  : "${LANG:=C.UTF-8}"
+  export LANG
+fi
+
+# glib/GTK 的字符集走 NLSPATH 之外的内部逻辑，显式给一份 UTF-8 提示。
+: "${G_FILENAME_ENCODING:=UTF-8}"
+export G_FILENAME_ENCODING
+
+if [[ $# == 0 && -n "${AE5_INPUT:-}" ]]; then
+  set -- "$AE5_INPUT"
+fi
+exec "$program" "$@"
